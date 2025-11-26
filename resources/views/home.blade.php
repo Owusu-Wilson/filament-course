@@ -1,22 +1,22 @@
 <html lang="en">
 
 <head>
-    <title>FIlament Course</title>
+    <title>Filament Course</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
     <link rel="preconnect" href="https://fonts.gstatic.com" />
     <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&amp;display=swap"
         rel="stylesheet" />
-    <link rel="stylesheet" href="/css/tailwind/tailwind.min.css" />
-    <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="favicon.png" />
+        @vite(['resources/css/app.css', 'resources/js/app.js'])
     <script src="https://cdn.jsdelivr.net/npm/alpinejs@3.13.3/dist/cdn.min.js" defer="defer"></script>
 </head>
 
 <body class="antialiased bg-body text-body font-body">
     <div>
         <div>
-            <p class="mb-0 py-3 bg-lime-500 text-center">Want to learn how to build templates like this one? Visit <a
-                    href="#!">www.pixelrocket.store</a></p>
+            <p class="mb-0 py-3 bg-lime-500 text-center">Want to learn how to build filament apps like this one? Visit <a
+                    href="#!">www.owusuwilson.com</a></p>
         </div>
         <div>
             <section class="relative bg-teal-900" x-data="{ mobileNavOpen: false }"><img
