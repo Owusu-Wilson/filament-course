@@ -14,6 +14,11 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // User::factory(10)->create();
+        $this->call([
+            BrandsSeeder::class,
+            CategoriesSeeder::class,
+        ]);
+
 
         User::firstOrCreate(
             ['email' => 'admin@gmail.com'],
