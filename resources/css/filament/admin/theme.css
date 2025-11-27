@@ -1,0 +1,23 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../resources/views/filament/**/*';
+
+/* Sidebar background */
+.fi-sidebar {
+    @apply bg-[#0F408F] dark:bg-gray-950;
+}
+
+/* Sidebar item label (normal state) */
+.fi-sidebar-item-label {
+    @apply text-white;
+}
+
+/* Active sidebar item */
+.fi-sidebar-item.fi-active .fi-sidebar-item-label {
+    @apply text-blue-400;
+}
+
+ .fi-logo{
+    @apply text-white
+ }

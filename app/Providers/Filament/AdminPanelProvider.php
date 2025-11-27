@@ -27,6 +27,14 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
+            ->brandName('Slabsgh')
+            ->sidebarCollapsibleOnDesktop(true)
+            ->colors([
+                'gold'=>'#FFD700'
+            ])
+            ->sidebarWidth('250px')
+            ->topbar(false)
+            ->globalSearch(false)
             ->login()
             ->colors([
                 'primary' => Color::Blue,
@@ -38,9 +46,10 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->discoverWidgets(in: app_path('Filament/Widgets'), for: 'App\Filament\Widgets')
             ->widgets([
-                AccountWidget::class,
-                FilamentInfoWidget::class,
+                // AccountWidget::class,
+                // FilamentInfoWidget::class,
             ])
+            ->viteTheme('resources/css/filament/admin/theme.css')
             ->resourceCreatePageRedirect('index')
             ->resourceEditPageRedirect('index')
             ->middleware([
