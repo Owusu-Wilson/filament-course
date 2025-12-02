@@ -6,6 +6,7 @@ use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
 use Filament\Tables\Columns\TextColumn;
+use Filament\Tables\Columns\ToggleColumn;
 use Filament\Tables\Table;
 
 class SuppliersTable
@@ -14,23 +15,21 @@ class SuppliersTable
     {
         return $table
             ->columns([
-                TextColumn::make('user_id')
-                    ->numeric()
+                TextColumn::make('user.name')
                     ->sortable(),
                 TextColumn::make('name')
                     ->searchable(),
-                TextColumn::make('business_registration')
-                    ->searchable(),
-                TextColumn::make('tin_number')
-                    ->searchable(),
+                // TextColumn::make('business_registration')
+                //     ->searchable(),
+                // TextColumn::make('tin_number')
+                //     ->searchable(),
                 TextColumn::make('phone')
-                    ->searchable(),
+                    ,
                 TextColumn::make('address')
                     ->searchable(),
                 TextColumn::make('city')
                     ->searchable(),
-                TextColumn::make('status')
-                    ->searchable(),
+                ToggleColumn::make('status'),
                 TextColumn::make('created_at')
                     ->dateTime()
                     ->sortable()

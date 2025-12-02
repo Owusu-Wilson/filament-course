@@ -5,6 +5,7 @@ namespace App\Filament\Resources\Brands\Tables;
 use Filament\Actions\BulkActionGroup;
 use Filament\Actions\DeleteBulkAction;
 use Filament\Actions\EditAction;
+use Filament\Tables\Columns\ImageColumn;
 use Filament\Tables\Columns\TextColumn;
 use Filament\Tables\Table;
 
@@ -14,9 +15,11 @@ class BrandsTable
     {
         return $table
             ->columns([
+                ImageColumn::make('logo_url')
+                    ->label('Logo')
+                    ->circular() // or ->square()
+                    ->size(40),
                 TextColumn::make('name')
-                    ->searchable(),
-                TextColumn::make('logo_url')
                     ->searchable(),
                 TextColumn::make('website_url')
                     ->searchable(),
@@ -31,6 +34,7 @@ class BrandsTable
                     ->sortable()
                     ->toggleable(isToggledHiddenByDefault: true),
             ])
+            ->defaultSort('created_at', 'desc') // <-- this line sorts newest first
             ->filters([
                 //
             ])

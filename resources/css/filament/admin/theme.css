@@ -8,16 +8,58 @@
     @apply bg-[#0F408F] dark:bg-gray-950;
 }
 
+/* Sidebar item (normal state) */
+.fi-sidebar-item {
+    @apply transition-all duration-200;
+}
+
 /* Sidebar item label (normal state) */
 .fi-sidebar-item-label {
     @apply text-white;
 }
 
-/* Active sidebar item */
-.fi-sidebar-item.fi-active .fi-sidebar-item-label {
+/* Sidebar item icon (normal state) */
+.fi-sidebar-item-icon {
+    @apply text-white;
+}
+
+/* Hover state for sidebar items */
+.fi-sidebar-item:hover {
+    @apply bg-white/10;
+}
+
+.fi-sidebar-item:hover .fi-sidebar-item-label {
     @apply text-blue-400;
 }
 
- .fi-logo{
-    @apply text-white
- }
+.fi-sidebar-item:hover .fi-sidebar-item-icon {
+    @apply text-blue-400;
+}
+
+/* Active sidebar item */
+.fi-sidebar-item.fi-active {
+    @apply bg-white/20;
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-label {
+    @apply text-blue-500 ;
+}
+
+.fi-sidebar-item.fi-active .fi-sidebar-item-icon {
+    @apply text-blue-500 ;
+}
+
+/* Logo */
+.fi-logo {
+    @apply text-white;
+}
+
+/* Sidebar group labels */
+.fi-sidebar-group-label {
+    @apply text-blue-200;
+}
+
+/* Sidebar collapsible button */
+.fi-sidebar-collapse-button {
+    @apply text-white hover:bg-white/10;
+}

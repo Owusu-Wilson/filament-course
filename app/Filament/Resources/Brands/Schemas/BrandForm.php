@@ -2,7 +2,9 @@
 
 namespace App\Filament\Resources\Brands\Schemas;
 
+use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TextInput;
+use Filament\Forms\Components\Textarea;
 use Filament\Schemas\Schema;
 
 class BrandForm
@@ -13,11 +15,32 @@ class BrandForm
             ->components([
                 TextInput::make('name')
                     ->required(),
-                TextInput::make('logo_url')
-                    ->url(),
+                    
+                FileUpload::make('logo')
+                    ->label('Logo')
+                    ->image()
+                    // ->storeFileName('.png', 'here')
+                    ->disk('public') // Add this
+                    ->directory('brands/logos')
+                    ->imageEditor()
+                    ->imageEditorAspectRatios([
+                        '16:9',
+                        '4:3',
+                        '1:1',
+                    ])
+                    ->maxSize(2048) // 2MB
+                    ->acceptedFileTypes(['image/png', 'image/jpeg', 'image/jpg', 'image/svg+xml'])
+                    ->helperText('Upload a logo image (max 2MB)'),
+                
                 TextInput::make('website_url')
-                    ->url(),
-                TextInput::make('description'),
+                    ->label('Website URL')
+                    ->url()
+                    ->prefix('https://')
+                    ->placeholder('example.com'),
+                    
+                Textarea::make('description')
+                    ->rows(3)
+                    ->columnSpanFull(),
             ]);
     }
 }
