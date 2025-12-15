@@ -34,6 +34,7 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->sidebarWidth('250px')
             ->topbar(false)
+            ->databaseNotifications()
             ->globalSearch(false)
             ->login()
             ->colors([

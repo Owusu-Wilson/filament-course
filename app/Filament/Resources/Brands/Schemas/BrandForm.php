@@ -22,6 +22,7 @@ class BrandForm
                     // ->storeFileName('.png', 'here')
                     ->disk('public') // Add this
                     ->directory('brands/logos')
+                     ->visibility('public')
                     ->imageEditor()
                     ->imageEditorAspectRatios([
                         '16:9',
